@@ -28,7 +28,7 @@ cd ~/dotfiles
 ```bash
 brew install aerospace starship fastfetch zoxide eza zsh-autosuggestions zsh-syntax-highlighting
 
-brew install --cask ghostty font-jetbrains-mono-nerd-font jordanbaird-ice maccy
+brew install --cask ghostty font-jetbrains-mono-nerd-font maccy
 ```
 
 `bat` is installed from the GitHub release, not Homebrew: on macOS 14 (Tier 3) it has no
