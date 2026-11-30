@@ -1,0 +1,32 @@
+# ~/Library/Application Support/Spaceman/config.toml
+# Mirrors ../.aerospace.toml: 8px gaps, terminal/browser/chat/music workspaces.
+
+version = 1
+
+[settings.gaps]
+inner = 8
+outer = 8
+
+# 1 = Terminal
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = 1
+
+# 2 = Browser
+[[rules]]
+bundle_id = "com.dia.app"
+action = "route"
+workspace = 2
+
+# 3 = Discord
+[[rules]]
+bundle_id = "com.hnc.Discord"
+action = "route"
+workspace = 3
+
+# 4 = Spotify
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = 4

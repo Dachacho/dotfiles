@@ -23,6 +23,11 @@ ln -sf $DOTFILES/ghostty ~/.config/ghostty
 ln -sf $DOTFILES/sketchybar ~/.config/sketchybar
 ln -sf $DOTFILES/fastfetch ~/.config/fastfetch
 
+# Spaceman config (only config.toml; the rest of this dir is runtime state)
+mkdir -p "$HOME/Library/Application Support/Spaceman"
+rm -f "$HOME/Library/Application Support/Spaceman/config.toml"
+ln -sf "$DOTFILES/spaceman/config.toml" "$HOME/Library/Application Support/Spaceman/config.toml"
+
 # Make sketchybar plugins executable
 chmod +x $DOTFILES/sketchybar/plugins/*.sh
 

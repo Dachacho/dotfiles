@@ -8,6 +8,7 @@ this script backs up `.zshrc` and `.config`
 - zsh config (starship + autosuggestions + syntax highlighting + zoxide)
 - Ghostty terminal config (Gruvbox Dark, JetBrainsMono Nerd Font)
 - Aerospace tiling window manager (8px inner/outer gaps)
+- Spaceman tiling window manager (alternative to AeroSpace, same gaps and app routes)
 - SketchyBar config (preserved but disabled; native macOS menu bar is used)
 - Starship prompt
 - fastfetch with custom config
@@ -56,6 +57,31 @@ killall SystemUIServer
 ```bash
 aerospace reload-config
 ```
+
+## AeroSpace vs Spaceman
+
+Both configs are kept, and only one manager may run at a time.
+
+- AeroSpace: `~/.aerospace.toml`
+- Spaceman: `~/Library/Application Support/Spaceman/config.toml` (symlinked to `spaceman/config.toml`)
+
+Switch with:
+
+```bash
+aerospace enable off   # then open Spaceman
+aerospace enable on    # closes Spaceman out of the way first
+```
+
+Spaceman is not on Homebrew (`brew install spaceman` is a different app). Install it from
+`https://anoma.ly/spaceman` or:
+
+```bash
+curl -fL https://anoma.ly/spaceman/download/macos-arm64 -o /tmp/Spaceman.zip \
+  && ditto -x -k /tmp/Spaceman.zip /Applications && open /Applications/Spaceman.app
+```
+
+Do not symlink the whole `Spaceman` directory: it also holds `parked-windows.json`,
+`workspace-state.json` and `agent.log`.
 
 ## Adding a new config to dotfiles
 
