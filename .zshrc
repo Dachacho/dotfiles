@@ -30,6 +30,20 @@ bindkey '^[[1;3C' forward-word
 # ─── Zoxide ─────────────────────────────────────────────
 eval "$(zoxide init zsh)"
 
+# ─── Modern CLI ─────────────────────────────────────────
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -l --icons --group-directories-first --git'
+alias la='eza -la --icons --group-directories-first --git'
+alias lt='eza --tree --level=2 --icons'
+alias ltt='eza --tree --level=3 --icons'
+
+alias cat='bat --style=plain --paging=never'
+alias catn='bat --style=numbers,header --paging=never'
+
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export MANROFFOPT="-c"
+export BAT_THEME="OneHalfDark"
+
 # ─── Starship ───────────────────────────────────────────
 eval "$(starship init zsh)"
 

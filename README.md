@@ -11,6 +11,7 @@ this script backs up `.zshrc` and `.config`
 - Spaceman tiling window manager (alternative to AeroSpace, same gaps and app routes)
 - SketchyBar config (preserved but disabled; native macOS menu bar is used)
 - Starship prompt
+- eza + bat aliases (icons, git status, colored `cat`, bat as man pager)
 - fastfetch with custom config
 
 ## Neovim
@@ -25,9 +26,17 @@ cd ~/dotfiles
 
 ## Dependencies
 ```bash
-brew install aerospace starship fastfetch zoxide zsh-autosuggestions zsh-syntax-highlighting
+brew install aerospace starship fastfetch zoxide eza zsh-autosuggestions zsh-syntax-highlighting
 
-brew install --cask ghostty font-jetbrains-mono-nerd-font
+brew install --cask ghostty font-jetbrains-mono-nerd-font jordanbaird-ice maccy
+```
+
+`bat` is installed from the GitHub release, not Homebrew: on macOS 14 (Tier 3) it has no
+bottle and Homebrew tries to build `rust` -> `llvm` -> `z3` from source.
+
+```bash
+curl -fsSL https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-apple-darwin.tar.gz \
+  | tar -xz -C /tmp && install /tmp/bat-v0.27.0-aarch64-apple-darwin/bat ~/.local/bin/bat
 ```
 
 ## Restoring SketchyBar
