@@ -6,12 +6,12 @@ this script backs up `.zshrc` and `.config`
 
 ## What's in here
 - zsh config (starship + autosuggestions + syntax highlighting + zoxide)
-- Ghostty terminal config (Gruvbox Dark, JetBrainsMono Nerd Font)
-- Aerospace tiling window manager (8px inner/outer gaps)
-- Spaceman tiling window manager (alternative to AeroSpace, same gaps and app routes)
+- Ghostty terminal config (Carbonfox, JetBrainsMono Nerd Font, blur)
+- Spaceman tiling window manager (default; 8px gaps, per-app routes)
+- AeroSpace config (kept as a fallback, currently disabled)
+- eza + bat aliases (icons, git status, colored `cat`, bat as man pager)
 - SketchyBar config (preserved but disabled; native macOS menu bar is used)
 - Starship prompt
-- eza + bat aliases (icons, git status, colored `cat`, bat as man pager)
 - fastfetch with custom config
 
 ## Neovim
@@ -24,12 +24,19 @@ cd ~/dotfiles
 ./install.sh
 ```
 
+`install.sh` symlinks every config, including
+`~/Library/Application Support/Spaceman/config.toml`. After installing Spaceman, grant it
+Accessibility in System Settings → Privacy & Security → Accessibility, then press
+`Arrange & start` in the setup tour.
+
 ## Dependencies
 ```bash
 brew install aerospace starship fastfetch zoxide eza zsh-autosuggestions zsh-syntax-highlighting
 
 brew install --cask ghostty font-jetbrains-mono-nerd-font maccy
 ```
+
+Spaceman is **not** on Homebrew; see [AeroSpace vs Spaceman](#aerospace-vs-spaceman).
 
 `bat` is installed from the GitHub release, not Homebrew: on macOS 14 (Tier 3) it has no
 bottle and Homebrew tries to build `rust` -> `llvm` -> `z3` from source.
@@ -38,6 +45,26 @@ bottle and Homebrew tries to build `rust` -> `llvm` -> `z3` from source.
 curl -fsSL https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-apple-darwin.tar.gz \
   | tar -xz -C /tmp && install /tmp/bat-v0.27.0-aarch64-apple-darwin/bat ~/.local/bin/bat
 ```
+
+> **Homebrew on macOS 14:** this machine is Tier 3, so any formula without a bottle builds
+> from source. That is how `brew install bat` ended up compiling `rust` → `llvm` → `z3` and
+> pinning the CPU. Check `brew info <formula>` first, or use a prebuilt release binary.
+
+## Modern CLI
+
+`ls` and `cat` are aliases. Scripts are unaffected, but interactive shells behave differently:
+
+| Alias | Expands to |
+|---|---|
+| `ls` | `eza --icons --group-directories-first` |
+| `ll` | `eza -l --icons --group-directories-first --git` |
+| `la` | `eza -la --icons --group-directories-first --git` |
+| `lt` / `ltt` | `eza --tree --level=2` / `--level=3`, with icons |
+| `cat` | `bat --style=plain --paging=never` |
+| `catn` | `bat --style=numbers,header --paging=never` |
+
+`man` pages are colored through bat (`MANPAGER`), and `BAT_THEME=OneHalfDark` is the closest
+built-in match to Carbonfox. Aliases only load in a new shell: `exec zsh`.
 
 ## Restoring SketchyBar
 The SketchyBar config is kept in `sketchybar/` and is still symlinked by
@@ -69,16 +96,32 @@ aerospace reload-config
 
 ## AeroSpace vs Spaceman
 
-Both configs are kept, and only one manager may run at a time.
+Spaceman is the active manager; AeroSpace is kept configured as a fallback. Only one may run
+at a time.
 
-- AeroSpace: `~/.aerospace.toml`
 - Spaceman: `~/Library/Application Support/Spaceman/config.toml` (symlinked to `spaceman/config.toml`)
+- AeroSpace: `~/.aerospace.toml`
 
-Switch with:
+Current state: Spaceman automatic, AeroSpace disabled.
 
 ```bash
-aerospace enable off   # then open Spaceman
-aerospace enable on    # closes Spaceman out of the way first
+spaceman ctl status   # {"mode":"automatic","busy":false,"last_error":null,...}
+spaceman doctor       # arrangement, anomalies, secure input, wrong placements
+```
+
+Going back to AeroSpace:
+
+```bash
+# quit Spaceman from its menu bar item, or: spaceman ctl pause
+aerospace enable on
+aerospace reload-config
+```
+
+Going back to Spaceman:
+
+```bash
+aerospace enable off
+open /Applications/Spaceman.app
 ```
 
 Spaceman is not on Homebrew (`brew install spaceman` is a different app). Install it from
