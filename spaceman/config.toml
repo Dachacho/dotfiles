@@ -3,6 +3,8 @@
 
 version = 1
 
+[settings]
+
 [settings.gaps]
 inner = 8
 outer = 8
@@ -15,7 +17,7 @@ workspace = 1
 
 # 2 = Browser
 [[rules]]
-bundle_id = "com.dia.app"
+bundle_id = "company.thebrowser.dia"
 action = "route"
 workspace = 2
 
