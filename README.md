@@ -33,7 +33,7 @@ Accessibility in System Settings → Privacy & Security → Accessibility, then 
 ```bash
 brew install aerospace starship fastfetch zoxide eza zsh-autosuggestions zsh-syntax-highlighting
 
-brew install --cask ghostty font-jetbrains-mono-nerd-font maccy
+brew install --cask ghostty font-jetbrains-mono-nerd-font
 ```
 
 Spaceman is **not** on Homebrew; see [AeroSpace vs Spaceman](#aerospace-vs-spaceman).
